@@ -28,7 +28,7 @@ class ContactFormFieldType extends AbstractType
 
     protected array $dynamicValues;
 
-    public function buildForm(FormBuilderInterface $builder, array $options)
+    public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $this->fields = $options['fields'];
         $this->labels = $options['labels'];
@@ -161,7 +161,7 @@ class ContactFormFieldType extends AbstractType
         $builder->add('captcha', Recaptcha3Type::class, ['constraints' => new Recaptcha3(), 'action_name' => 'form',]);
     }
 
-    public function configureOptions(OptionsResolver $resolver)
+    public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults(['fields' => null, 'dynamicValues' => [], 'labels' => true, 'allow_extra_fields' => true,]);
     }

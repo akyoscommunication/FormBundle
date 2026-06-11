@@ -11,12 +11,12 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 
 class ContactFormSubmissionType extends AbstractType
 {
-    public function buildForm(FormBuilderInterface $builder, array $options)
+    public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder->add('sentFrom', TextType::class, ['label' => 'Expéditeur'])->add('sentTo', TextType::class, ['label' => 'Destinataire'])->add('object', TextType::class, ['label' => 'Objet'])->add('contactFormSubmissionValues', CollectionType::class, ['label' => 'Informations saisies', 'entry_type' => ContactFormSubmissionValueType::class, 'by_reference' => false,]);
     }
 
-    public function configureOptions(OptionsResolver $resolver)
+    public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults(['data_class' => ContactFormSubmission::class,]);
     }

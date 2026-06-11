@@ -3,32 +3,34 @@
   "description": "AkyosCMS for Symfony - Contact Form",
   "type": "symfony-bundle",
   "license": "MIT",
-	"authors": [
-	    {
-	      "name": "Lilian Carneau",
-	      "email": "lilian@akyos.com"
-	    },
-	    {
-	      "name": "Thomas Sebert",
-	      "email": "thomas@akyos.com"
-	    },
-	    {
-	      "name": "Akyos Communication",
-	       "homepage": "https://akyos.com"
-	    }
-	],
+  "authors": [
+    {
+      "name": "Lilian Carneau",
+      "email": "lilian@akyos.com"
+    },
+    {
+      "name": "Thomas Sebert",
+      "email": "thomas@akyos.com"
+    },
+    {
+      "name": "Akyos Communication",
+      "homepage": "https://akyos.com"
+    }
+  ],
   "require": {
-    "php": ">=8.2",
+    "php": ">=8.4",
+    "symfony/framework-bundle": "^8.0",
+    "akyos/core-bundle": "^8.0",
+    "akyos/cms-bundle": "^8.0",
     "karser/karser-recaptcha3-bundle": "^0.1.0@dev"
   },
-  "require-dev": {
-  },
+  "require-dev": {},
   "scripts": {
     "after-install-dependencies": [
       "echo $'\n' >> config/routes.yaml",
       "echo 'contact_form:' >> config/routes.yaml",
       "echo '    resource: \"../lib/FormBundle/Controller/\"' >> config/routes.yaml",
-      "echo '    type: annotation' >> config/routes.yaml",
+      "echo '    type: attribute' >> config/routes.yaml",
       "php bin/console asset:install --symlink",
       "composer dump-autoload",
       "php bin/console make:migration",
@@ -36,6 +38,7 @@
     ]
   },
   "minimum-stability": "dev",
+  "prefer-stable": true,
   "autoload": {
     "psr-4": {
       "Akyos\\FormBundle\\": ""
