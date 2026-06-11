@@ -59,9 +59,9 @@ class ContactFormSubmissionController extends AbstractController
         foreach ($contactForm->getContactFormFields() as $contactFormField) {
             $csvColumns[] = $contactFormField->getTitle();
         }
-        $response->setCallback(function () use ($contactFormSubmissions, $csvColumns) {
+        $response->setCallback(function () use ($contactFormSubmissions, $csvColumns): void {
             $handle = fopen('php://output', 'wb+');
-            fputcsv($handle, $csvColumns, ';');
+            fputcsv($handle, $csvColumns, ';', escape: '\\');
 
             foreach ($contactFormSubmissions as $contactFormSubmission) {
                 /** @var ContactForm $contactForm */
@@ -77,7 +77,7 @@ class ContactFormSubmissionController extends AbstractController
                     }
                 }
 
-                fputcsv($handle, $lineContent, ';');
+                fputcsv($handle, $lineContent, ';', escape: '\\');
             }
 
             fclose($handle);

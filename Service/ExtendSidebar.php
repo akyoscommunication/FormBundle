@@ -8,9 +8,9 @@ use Symfony\Bundle\SecurityBundle\Security;
 
 class ExtendSidebar
 {
-    private UrlGeneratorInterface $router;
+    private readonly UrlGeneratorInterface $router;
 
-    private Security $security;
+    private readonly Security $security;
 
     public function __construct(UrlGeneratorInterface $router, Security $security)
     {
@@ -22,10 +22,10 @@ class ExtendSidebar
     {
         $template = '';
         if ($this->security->isGranted('formulaire-de-contact')) {
-            $template = '<li class="' . (strpos($route, "contact_form") !== false && strpos($route, "contact_form_submission") === false ? "active" : "") . '"><a href="' . $this->router->generate('contact_form_index') . '">Formulaire de contact</a></li>';
+            $template = '<li class="' . (str_contains((string) $route, "contact_form") && !str_contains((string) $route, "contact_form_submission") ? "active" : "") . '"><a href="' . $this->router->generate('contact_form_index') . '">Formulaire de contact</a></li>';
         }
         if ($this->security->isGranted('formulaire-envoyés')) {
-            $template .= '<li class="' . (strpos($route, "contact_form_submission") !== false ? "active" : "") . '"><a href="' . $this->router->generate('contact_form_submission_index') . '">Formulaires envoyés</a></li>';
+            $template .= '<li class="' . (str_contains((string) $route, "contact_form_submission") ? "active" : "") . '"><a href="' . $this->router->generate('contact_form_submission_index') . '">Formulaires envoyés</a></li>';
         }
         return new Response($template);
     }

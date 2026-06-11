@@ -11,7 +11,7 @@ use Akyos\FormBundle\Entity\ContactFormField;
 use Akyos\FormBundle\Repository\ContactFormRepository;
 
 #[ORM\Entity(repositoryClass: ContactFormRepository::class)]
-class ContactForm
+class ContactForm implements \Stringable
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
@@ -125,9 +125,9 @@ class ContactForm
         return $this;
     }
 
-    public function __toString()
+    public function __toString(): string
     {
-        return $this->title;
+        return (string) $this->title;
     }
 
     public function getFormTo(): ?string

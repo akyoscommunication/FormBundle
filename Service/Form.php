@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Akyos\FormBundle\Service;
 
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;

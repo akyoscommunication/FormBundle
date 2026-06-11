@@ -75,9 +75,9 @@ class ContactFormFieldController extends AbstractController
 
         $form_email = $this->formFactory->createNamedBuilder($formName, ContactFormFieldType::class, null, ['fields' => $contactform->getContactFormFields()->getValues(), 'labels' => is_array($labels) ? $labels : [$labels], 'dynamicValues' => $dynamicValues,])->getForm();
 
-        $object = ($object ?? $contactform->getFormObject());
-        $to = explode(',', ($to ?? $contactform->getFormTo()));
-        $template = ($template ?? ($contactform->getTemplate() ? 'emails/' . $contactform->getTemplate() . '.html.twig' : '@AkyosForm/templates/email/default.html.twig'));
+        $object ??= $contactform->getFormObject();
+        $to = explode(',', ((string) ($to ?? $contactform->getFormTo())));
+        $template ??= $contactform->getTemplate() ? 'emails/' . $contactform->getTemplate() . '.html.twig' : '@AkyosForm/templates/email/default.html.twig';
         $form_email->handleRequest($this->request->getCurrentRequest());
 
         if ($form_email->isSubmitted() && $form_email->isValid()) {
@@ -99,21 +99,21 @@ class ContactFormFieldController extends AbstractController
                 
                 if ($field->getExcludeRegex()) {
                     $regex = '/' . $field->getExcludeRegex() . '/';
-                    if (preg_match($regex, $data)) {
+                    if (preg_match($regex, (string) $data)) {
                         $sendMail = false;
                     }
                 }
 
                 if ($data && $field->getType() === "file") {
                     $files[] = $data;
-                    $originalFilename = pathinfo($data->getClientOriginalName(), PATHINFO_FILENAME);
+                    $originalFilename = pathinfo((string) $data->getClientOriginalName(), PATHINFO_FILENAME);
                     $safeFilename = str_replace(' ', '', trim(htmlspecialchars($originalFilename)));
                     $newFilename = $safeFilename . '-' . uniqid('', true) . '.' . $data->guessExtension();
                     try {
                         $data->move($this->getParameter('contact_form_files_directory'), $newFilename);
                         $contactFormSubmissionFiles[] = $this->getParameter('contact_form_files_directory') . $newFilename;
                         $contactFormSubmissionValue->setValue($this->getParameter('contact_form_files_directory') . $newFilename);
-                    } catch (FileException $e) {
+                    } catch (FileException) {
                         $sendMail = false;
                     }
                 }
@@ -133,12 +133,8 @@ class ContactFormFieldController extends AbstractController
             /** @var Request $currentRequest */
             $currentRequest = $this->request->getCurrentRequest();
             $host = $currentRequest->getHost();
-            $host = explode('.', $host);
-            if ((count($host) > 2) && ($host[0] === 'www')) {
-                $host = $host[1] . '.' . $host[2];
-            } else {
-                $host = implode('.', $host);
-            }
+            $host = explode('.', (string) $host);
+            $host = count($host) > 2 && $host[0] === 'www' ? $host[1] . '.' . $host[2] : implode('.', $host);
 
             $body = $this->renderView($template, ['result' => $result, 'form' => $contactform]);
 
@@ -149,7 +145,7 @@ class ContactFormFieldController extends AbstractController
             $contactFormSubmission->setFiles($contactFormSubmissionFiles);
 
             $attachments = null;
-            if (!empty($files)) {
+            if ($files !== []) {
                 $attachments = [];
                 foreach ($files as $file) {
                     $attachments[] = ['path' => $file->getRealPath(), 'name' => $file->getClientOriginalName(),];
@@ -173,7 +169,7 @@ class ContactFormFieldController extends AbstractController
             $this->addFlash('warning', "Le formulaire n'est pas valide, veuillez vérifier votre saisie et réessayer.");
         }
 
-        $formTemplate = ($formTemplate ?? ($contactform->getFormTemplate() ? 'forms/' . $contactform->getFormTemplate() . '.html.twig' : '@AkyosForm/templates/render.html.twig'));
+        $formTemplate ??= $contactform->getFormTemplate() ? 'forms/' . $contactform->getFormTemplate() . '.html.twig' : '@AkyosForm/templates/render.html.twig';
 
         return $this->render($formTemplate, ['button_label' => $button_label, 'form_email' => $form_email->createView(),]);
     }

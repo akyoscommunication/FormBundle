@@ -9,11 +9,8 @@ use Twig\TwigFunction;
 
 class ContactFormExtension extends AbstractExtension
 {
-    protected ContactFormFieldController $form;
-
-    public function __construct(ContactFormFieldController $form)
+    public function __construct(protected ContactFormFieldController $form)
     {
-        $this->form = $form;
     }
 
     public function getFilters(): array
@@ -26,7 +23,7 @@ class ContactFormExtension extends AbstractExtension
 
     public function getFunctions(): array
     {
-        return [new TwigFunction('renderContactForm', [$this, 'renderContactForm']),];
+        return [new TwigFunction('renderContactForm', $this->renderContactForm(...)),];
     }
 
     public function renderContactForm($idForm, $dynamicValues = [], $labels = true, $button_label = 'Envoyer', $object = null, $to = null, $formName = 'contactForm', $template = null)

@@ -14,7 +14,7 @@ class ContactFormSubmissionValueType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
-        $builder->addEventListener(FormEvents::POST_SET_DATA, function (FormEvent $event) {
+        $builder->addEventListener(FormEvents::POST_SET_DATA, function (FormEvent $event): void {
             $event->getForm()->add('value', TextType::class, ['label' => $event->getData()->getContactFormField()->getTitle()]);
         });
     }

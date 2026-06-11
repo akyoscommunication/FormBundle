@@ -40,10 +40,10 @@ class ContactFormFieldType extends AbstractType
             $required = $field->getIsRequired();
             $col = $field->getCol();
 
-            $opt = (array_key_exists($slug, $this->dynamicValues) and isset($this->dynamicValues[$slug]['options'])) ? $this->dynamicValues[$slug]['options'] : $field->getOptions();
-            $class = (array_key_exists($slug, $this->dynamicValues) and isset($this->dynamicValues[$slug]['className'])) ? $this->dynamicValues[$slug]['className'] : $field->getClassName();
+            $opt = (array_key_exists($slug, $this->dynamicValues) && isset($this->dynamicValues[$slug]['options'])) ? $this->dynamicValues[$slug]['options'] : $field->getOptions();
+            $class = (array_key_exists($slug, $this->dynamicValues) && isset($this->dynamicValues[$slug]['className'])) ? $this->dynamicValues[$slug]['className'] : $field->getClassName();
 
-            $value = (array_key_exists($slug, $this->dynamicValues) and isset($this->dynamicValues[$slug]['value'])) ? $this->dynamicValues[$slug]['value'] : '';
+            $value = (array_key_exists($slug, $this->dynamicValues) && isset($this->dynamicValues[$slug]['value'])) ? $this->dynamicValues[$slug]['value'] : '';
             $placeholder = ucfirst($opt ? $opt . ($required ? ' *' : '') : $title . ($required ? ' *' : ''));
             $labels = ($this->labels ? $title : false);
 
@@ -71,7 +71,7 @@ class ContactFormFieldType extends AbstractType
                 case 'choice':
                     $array = [];
 
-                    $opt = explode('|', $opt);
+                    $opt = explode('|', (string) $opt);
 
                     $fieldOptions = array_slice($opt, 1);
                     foreach ($fieldOptions as $f) {
@@ -85,15 +85,13 @@ class ContactFormFieldType extends AbstractType
                         }
                     }
 
-                    $builder->add($slug, ChoiceType::class, ['attr' => ['row_attr' => 'col-md-' . $col, 'value' => $value,], 'data' => $value, 'choices' => $array, 'choice_value' => function ($value) {
-                        return $value;
-                    }, 'placeholder'                                => $opt[0], 'block_prefix' => 'contactform', 'label' => $labels, 'required' => $required,]);
+                    $builder->add($slug, ChoiceType::class, ['attr' => ['row_attr' => 'col-md-' . $col, 'value' => $value,], 'data' => $value, 'choices' => $array, 'choice_value' => fn($value) => $value, 'placeholder'                                => $opt[0], 'block_prefix' => 'contactform', 'label' => $labels, 'required' => $required,]);
                     break;
 
                 case 'choice_radio':
                     $array = [];
 
-                    $opt = explode('|', $opt);
+                    $opt = explode('|', (string) $opt);
 
                     $fieldOptions = array_slice($opt, 1);
                     foreach ($fieldOptions as $f) {
@@ -107,15 +105,13 @@ class ContactFormFieldType extends AbstractType
                         }
                     }
 
-                    $builder->add($slug, ChoiceType::class, ['attr' => ['row_attr' => 'col-md-' . $col . ' ' . $class, 'value' => $value,], 'data' => $value, 'choices' => $array, 'choice_value' => function ($value) {
-                        return $value;
-                    }, 'expanded'                                   => true, 'multiple' => false, 'placeholder' => $opt[0], 'block_prefix' => 'contactform', 'label' => $labels, 'required' => $required,]);
+                    $builder->add($slug, ChoiceType::class, ['attr' => ['row_attr' => 'col-md-' . $col . ' ' . $class, 'value' => $value,], 'data' => $value, 'choices' => $array, 'choice_value' => fn($value) => $value, 'expanded'                                   => true, 'multiple' => false, 'placeholder' => $opt[0], 'block_prefix' => 'contactform', 'label' => $labels, 'required' => $required,]);
                     break;
 
                 case 'multiple_choice':
                     $array = [];
 
-                    $opt = explode('|', $opt);
+                    $opt = explode('|', (string) $opt);
 
                     $fieldOptions = array_slice($opt, 1);
                     foreach ($fieldOptions as $f) {
@@ -133,9 +129,7 @@ class ContactFormFieldType extends AbstractType
                         $value = [$value];
                     }
 
-                    $builder->add($slug, ChoiceType::class, ['attr' => ['row_attr' => 'col-md-' . $col, 'class' => 'form-control js-select2'], 'data' => (array)$value, 'multiple' => true, 'choices' => $array, 'choice_value' => function ($value) {
-                        return $value;
-                    }, 'placeholder'                                => $opt[0], 'block_prefix' => 'contactform', 'label' => $labels, 'required' => $required,]);
+                    $builder->add($slug, ChoiceType::class, ['attr' => ['row_attr' => 'col-md-' . $col, 'class' => 'form-control js-select2'], 'data' => (array)$value, 'multiple' => true, 'choices' => $array, 'choice_value' => fn($value) => $value, 'placeholder'                                => $opt[0], 'block_prefix' => 'contactform', 'label' => $labels, 'required' => $required,]);
                     break;
 
                 case 'checkbox':
