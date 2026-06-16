@@ -143,7 +143,7 @@ class ContactFormFieldType extends AbstractType
                     break;
 
                 case 'file':
-                    $builder->add($slug, FileType::class, ['attr' => ['placeholder' => $placeholder, 'row_attr' => 'col-md-' . $col, 'value' => $value,], 'block_prefix' => 'contactform', 'label' => $labels, 'required' => $required, 'constraints' => [new File(['maxSize' => '5024k', 'mimeTypes' => ['image/jpeg', 'image/png', 'image/gif', 'application/pdf', 'application/x-pdf', 'image/x-icon',], 'mimeTypesMessage' => 'Téléchargez un format valide',])],]);
+                    $builder->add($slug, FileType::class, ['attr' => ['placeholder' => $placeholder, 'row_attr' => 'col-md-' . $col, 'value' => $value,], 'block_prefix' => 'contactform', 'label' => $labels, 'required' => $required, 'constraints' => [new File(maxSize: '5024k', mimeTypes: ['image/jpeg', 'image/png', 'image/gif', 'application/pdf', 'application/x-pdf', 'image/x-icon'], mimeTypesMessage: 'Téléchargez un format valide')],]);
                     break;
 
                 default:
