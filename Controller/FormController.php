@@ -115,7 +115,8 @@ class FormController extends AbstractController
     #[Route(path: '/fields/change-position', methods: ['POST'], options: ['expose' => true])]
     public function changePosition(Request $request, ContactFormFieldRepository $contactFormFieldRepository, EntityManagerInterface $entityManager): JsonResponse
     {
-        foreach ($request->get('data') as $position => $field) {
+        $data = $request->request->all('data') ?: $request->query->all('data');
+        foreach ($data as $position => $field) {
             /** @var ContactFormField $field */
             $field = $contactFormFieldRepository->find($field);
             $field->setPosition($position);
