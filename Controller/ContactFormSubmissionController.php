@@ -13,22 +13,23 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\StreamedResponse;
-use Symfony\Component\Routing\Annotation\Route;
-use Sensio\Bundle\FrameworkExtraBundle\Configuration\IsGranted;
+use Symfony\Component\Routing\Attribute\Route;
 
 /**
- * @Route("/admin/contact-form-submission", name="contact_form_submission_")
  * @isGranted("formulaires-envoyes")
  */
+#[Route(path: '/admin/contact-form-submission', name: 'contact_form_submission_')]
 class ContactFormSubmissionController extends AbstractController
 {
+	use \Akyos\CoreBundle\Controller\DoctrineHelperTrait;
+
     /**
-     * @Route("/", name="index")
      * @param ContactFormSubmissionRepository $contactFormSubmissionRepository
      * @param PaginatorInterface $paginator
      * @param Request $request
      * @return Response
      */
+    #[Route(path: '/', name: 'index')]
     public function index(ContactFormSubmissionRepository $contactFormSubmissionRepository, PaginatorInterface $paginator, Request $request): Response
     {
         $exportForm = $this->createForm(ContactFormSubmissionExportType::class);
@@ -68,11 +69,11 @@ class ContactFormSubmissionController extends AbstractController
     }
 
     /**
-     * @Route("/{id}/edit", name="edit", methods={"GET","POST"})
      * @param Request $request
      * @param ContactFormSubmission $contactFormSubmission
      * @return Response
      */
+    #[Route(path: '/{id}/edit', name: 'edit', methods: ['GET', 'POST'])]
     public function edit(Request $request, ContactFormSubmission $contactFormSubmission): Response
     {
         $form = $this->createForm(ContactFormSubmissionType::class, $contactFormSubmission);
@@ -93,11 +94,11 @@ class ContactFormSubmissionController extends AbstractController
     }
 
     /**
-     * @Route("/{id}", name="delete", methods={"DELETE"})
      * @param Request $request
      * @param ContactFormSubmission $contactFormSubmission
      * @return Response
      */
+    #[Route(path: '/{id}', name: 'delete', methods: ['DELETE'])]
     public function delete(Request $request, ContactFormSubmission $contactFormSubmission): Response
     {
         if ($this->isCsrfTokenValid('delete'.$contactFormSubmission->getId(), $request->request->get('_token'))) {

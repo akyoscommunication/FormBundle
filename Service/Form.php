@@ -7,6 +7,8 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
 class Form extends AbstractController
 {
+	use \Akyos\CoreBundle\Controller\DoctrineHelperTrait;
+
     private $router;
 
     public function __construct(UrlGeneratorInterface $router)

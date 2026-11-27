@@ -17,14 +17,14 @@ use Symfony\Component\HttpFoundation\File\Exception\FileException;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\HttpFoundation\UrlHelper;
 
-/**
- * @Route("/admin/contact/form/field", name="contact_form_field_")
- */
+#[Route(path: '/admin/contact/form/field', name: 'contact_form_field_')]
 class ContactFormFieldController extends AbstractController
 {
+	use \Akyos\CoreBundle\Controller\DoctrineHelperTrait;
+
     protected $contactFormRepository;
     protected $request;
     protected $mailer;
@@ -53,11 +53,11 @@ class ContactFormFieldController extends AbstractController
     }
 
     /**
-     * @Route("/{id}/edit", name="edit", methods={"GET","POST"})
      * @param Request $request
      * @param ContactFormField $contactFormField
      * @return Response
      */
+    #[Route(path: '/{id}/edit', name: 'edit', methods: ['GET', 'POST'])]
     public function edit(Request $request, ContactFormField $contactFormField): Response
     {
         $form = $this->createForm(NewContactFormFieldType::class, $contactFormField);
@@ -77,11 +77,11 @@ class ContactFormFieldController extends AbstractController
     }
 
     /**
-     * @Route("/{id}", name="delete", methods={"DELETE"})
      * @param Request $request
      * @param ContactFormField $contactFormField
      * @return Response
      */
+    #[Route(path: '/{id}', name: 'delete', methods: ['DELETE'])]
     public function delete(Request $request, ContactFormField $contactFormField): Response
     {
         if ($this->isCsrfTokenValid('delete'.$contactFormField->getId(), $request->request->get('_token'))) {
@@ -104,7 +104,7 @@ class ContactFormFieldController extends AbstractController
             $coreOptions = $coreOptions[0];
         }
 
-        $form_email = $this->get('form.factory')->createNamedBuilder($formName, ContactFormFieldType::class, null, array(
+        $form_email = $this->container->get('form.factory')->createNamedBuilder($formName, ContactFormFieldType::class, null, array(
             'fields' => $contactform->getContactFormFields(),
             'labels' => $labels,
             'dynamicValues' => $dynamicValues,
